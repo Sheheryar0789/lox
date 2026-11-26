@@ -5,5 +5,6 @@ reference [https://craftinginterpreters.com]
 To run the file, put this in your terminal:
 $ make
 
-right now only scanner for the language has been implemented.
-parser and further implementation is remaining.
+right now only scanner, grammar for the language, AST and AST printer with parser for the 
+language are done. Well for just the expressions only, statements, and other structural 
+Grammar block are remaining.
