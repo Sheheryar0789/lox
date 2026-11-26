@@ -3,19 +3,20 @@
 #include "Scanner.h"
 #include "Lox.h"
 using namespace std;
+using Object = variant<monostate, string, double, bool>;
 
 Scanner::Scanner(string source) {
     this->source = source;
 }
 
-list<Token> Scanner::scanTokens() {
+vector<Token> Scanner::scanTokens() {
     while (!isAtEnd()){
         // we are at the beginning of the next lexeme.
         start = current;
         
         scanToken();
     }
-    variant<monostate, string, double, bool> nullLiteral;
+    Object nullLiteral;
     Token newToken(END_OF_FILE, "", nullLiteral, line);
     tokens.push_back(newToken);
     return tokens;
@@ -81,11 +82,11 @@ char Scanner::advance() {
 }
 
 void Scanner::addToken(TokenType type){
-    variant<monostate, string, double, bool> temp; //equivalent to null
+    Object temp; //equivalent to null
     addToken(type, temp);
 }
 
-void Scanner::addToken(TokenType type, variant<monostate, string, double, bool> literal){
+void Scanner::addToken(TokenType type, Object literal){
     string text = source.substr(start, current - start);
     Token newToken(type, text, literal, line);
     tokens.push_back(newToken); //Token add() isn't implemented yet
@@ -129,7 +130,7 @@ void Scanner::number() {
         advance();
         while(isDigit(peek())) advance();
     }
-    variant<monostate, string, double, bool> temp = stod(source.substr(start, current)); //stores the double variant of literal
+    Object temp = stod(source.substr(start, current)); //stores the double variant of literal
     addToken(NUMBER, temp);
 }
 

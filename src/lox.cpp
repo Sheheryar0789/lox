@@ -1,9 +1,14 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <list>
+#include <vector>
 #include "Scanner.h"
 #include "Lox.h"
+#include "Parser.h"
+#include "Expression.h"
+#include "Parser.h"
+#include "AstPrinter.h"
+
 using namespace std;
     
 Lox::Lox() {}
@@ -41,11 +46,19 @@ void Lox::runPrompt() {
 void Lox::run(string source) {
     // initialize scanner class obj and list of Token (another object)
     Scanner scanner(source);
-    list<Token> tokens = scanner.scanTokens();
+    AstPrinter printer;
+    vector<Token> tokens = scanner.scanTokens();
+    Parser parser(tokens);
+    Pointer expression = parser.parse();
     
-    for (Token token : tokens) {
-            cout << token.toString() << endl;
-    }
+    // for (Token token : tokens) {
+    //         cout << token.toString() << endl;
+    // } it was for debugging
+
+    if (hadError) return;
+
+    string output = printer.print(expression);
+    cout<< output<< endl;
 }
 
 void Lox::error(int line, string message) {
@@ -55,6 +68,14 @@ void Lox::error(int line, string message) {
 void Lox::report (int line, string where, string message){
     cerr << "[line " << line << "] Error " << where << ":" << message << endl;
     hadError = true;
+}
+
+void Lox::error(Token token, string message) {
+    if (token.type == TokenType::END_OF_FILE) {
+        report(token.line, " at end", message);
+    } else {
+        report(token.line, " at '" + token.lexeme + "'", message);
+    }
 }
         
     

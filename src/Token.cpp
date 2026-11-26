@@ -2,8 +2,9 @@
 #include <variant>
 #include "Token.h"
 using namespace std;
+using Object = variant<monostate, string, double, bool>;
 
-Token::Token(TokenType type, string lexeme, variant<monostate, string, double, bool> literal, int line) {
+Token::Token(TokenType type, string lexeme, Object literal, int line) {
     this->type = type;
     this->lexeme = lexeme;
     this->literal = literal;
@@ -14,7 +15,7 @@ string Token::toString() {
     return (tokenToString(type) + " " + lexeme + " " + literalToString(literal));
 }
 
-string Token::literalToString(variant<monostate, string, double, bool> &literal) {
+string Token::literalToString(Object &literal) {
     if (holds_alternative<monostate>(literal)){
         return "null";
     } 

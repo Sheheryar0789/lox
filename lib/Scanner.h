@@ -3,11 +3,14 @@
 #include <iostream>
 #include <string>
 #include <list>
+#include <vector>
 #include <variant>
 #include <map>
 #include "TokenType.h"
 #include "Token.h"
+
 using namespace std;
+using Object = variant<monostate, string, double, bool>;
 
 class Scanner {
     int start = 0;
@@ -15,7 +18,7 @@ class Scanner {
     int line = 1;
     public:
     string source;
-    list<Token> tokens; 
+    vector<Token> tokens; 
     // List<Token> tokens = new List<>(); original as directed : (a lo mejor nosotros no tenemos inicializar esto)
     inline static map<string, TokenType> keywords = {
         {"and", AND},
@@ -39,12 +42,12 @@ class Scanner {
 
 
     Scanner(string source);
-    list<Token> scanTokens();
+    vector<Token> scanTokens();
     bool isAtEnd();
     void scanToken(); 
     char advance();
     void addToken(TokenType type);
-    void addToken(TokenType type, variant<monostate, string, double, bool> literal);
+    void addToken(TokenType type, Object literal);
     bool match(char expected);
     char peek();
     char peekNext();
