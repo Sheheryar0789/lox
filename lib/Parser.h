@@ -10,7 +10,7 @@ using namespace std;
 
 class ParseError : public runtime_error {
     public:
-    ParseError(string message = "") : runtime_error(message) {}
+    ParseError(string message) : runtime_error(message) {}
 };
 
 class Parser {

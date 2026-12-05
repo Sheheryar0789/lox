@@ -1,7 +1,7 @@
 TARGET   = lox.exe
 
 CXX      ?= g++
-CXXFLAGS ?= -static -std=c++17 -Wall -Wextra -Ilib 
+CXXFLAGS ?= -static -std=c++20 -Wall -Wextra -Ilib 
 
 SRCS = $(wildcard *.cpp) $(wildcard src/*.cpp)
 OBJS = $(SRCS:.cpp=.o)

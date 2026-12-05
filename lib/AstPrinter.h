@@ -6,11 +6,13 @@
 #include <variant>
 #include "Expression.h"
 
+
+
 class AstPrinter : public Visitor {
     public:
     string print(Pointer expr);
-    any visitBinaryExpr(Binary& expr) override;
-    any visitGroupingExpr(Grouping& expr) override;
-    any visitLiteralExpr(Literal& expr) override;
-    any visitUnaryExpr(Unary& expr) override;
+    Object visitBinaryExpr(Binary& expr) override;
+    Object visitGroupingExpr(Grouping& expr) override;
+    Object visitLiteralExpr(Literal& expr) override;
+    Object visitUnaryExpr(Unary& expr) override;
 };

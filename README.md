@@ -5,6 +5,6 @@ reference [https://craftinginterpreters.com]
 To run the file, put this in your terminal:
 $ make
 
-right now only scanner, grammar for the language, AST and AST printer with parser for the 
-language are done. Well for just the expressions only, statements, and other structural 
-Grammar block are remaining.
+The project so far can interpret basic expressions. like 2+3 or 2 > 4 and throws error for some 
+that are not possible like 2+"james" with helpful comments on the error. Still a large part of 
+the language remains but this is definitly a major milestone.

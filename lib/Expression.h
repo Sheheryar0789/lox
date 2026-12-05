@@ -23,16 +23,16 @@ class Visitor {
     public:
     virtual ~Visitor() = default;
     
-    virtual any visitBinaryExpr(Binary& expr) = 0;
-    virtual any visitGroupingExpr(Grouping& expr) = 0;
-    virtual any visitLiteralExpr(Literal& expr) = 0;
-    virtual any visitUnaryExpr(Unary& expr) = 0; 
+    virtual Object visitBinaryExpr(Binary& expr) = 0;
+    virtual Object visitGroupingExpr(Grouping& expr) = 0;
+    virtual Object visitLiteralExpr(Literal& expr) = 0;
+    virtual Object visitUnaryExpr(Unary& expr) = 0; 
 };
 
 class Expr {
     public:
     virtual ~Expr() = default;
-    virtual any accept(Visitor& visitor) = 0;
+    virtual Object accept(Visitor& visitor) = 0;
 };
 
 class Binary : public Expr {
@@ -42,7 +42,7 @@ class Binary : public Expr {
     Pointer right;
     
     Binary (Pointer left, Token op, Pointer right);
-    any accept(Visitor& visitor) override;
+    Object accept(Visitor& visitor) override;
 };
 
 class Grouping : public Expr {
@@ -50,14 +50,14 @@ class Grouping : public Expr {
 
     Pointer expression;
     Grouping (Pointer expression);
-    any accept (Visitor& visitor) override;
+    Object accept (Visitor& visitor) override;
 };
 
 class Literal : public Expr {
     public:
     Object value;
     Literal (Object value);
-    any accept (Visitor& visitor) override;
+    Object accept (Visitor& visitor) override;
 };
 
 class Unary : public Expr {
@@ -65,5 +65,5 @@ class Unary : public Expr {
     Token op;
     Pointer right;
     Unary (Token op, Pointer right);
-    any accept (Visitor& visitor) override;
+    Object accept (Visitor& visitor) override;
 };

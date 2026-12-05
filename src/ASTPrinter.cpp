@@ -2,21 +2,22 @@
 
 
 string AstPrinter::print(Pointer expr) {
-    return any_cast<string>(expr->accept(*this));
+    return get<string>(expr->accept(*this));
 }
 
-any AstPrinter::visitBinaryExpr(Binary& expr) {
-    string leftStr = any_cast<string>(expr.left->accept(*this));
-    string rightStr = any_cast<string>(expr.right->accept(*this));
+Object AstPrinter::visitBinaryExpr(Binary& expr) {
+    string leftStr = get<string>(expr.left->accept(*this));
+    string rightStr = get<string>(expr.right->accept(*this));
     return "(" + expr.op.lexeme + " " + leftStr + " " + rightStr + ")";
 }
 
-any AstPrinter::visitGroupingExpr(Grouping& expr) {
-    string inner = any_cast<string>(expr.expression->accept(*this));
+Object AstPrinter::visitGroupingExpr(Grouping& expr) {
+    string inner = get<string>(expr.expression->accept(*this));
     return "(group "+ inner +")";
 } 
 
-any AstPrinter::visitLiteralExpr(Literal& expr) {
+Object AstPrinter::visitLiteralExpr(Literal& expr) {
+    cout<<expr.value.index()<<endl;
     if (holds_alternative<monostate>(expr.value)) {
         return string("nil");
     }
@@ -24,13 +25,13 @@ any AstPrinter::visitLiteralExpr(Literal& expr) {
         return get<string>(expr.value);
     }
     if (holds_alternative<double>(expr.value)) {
-        return to_string(get<double>(expr.value));
+        return to_string(get<double>(expr.value));  
     }
     return string(get<bool>(expr.value) ? "true" : "false");
 }
 
-any AstPrinter::visitUnaryExpr(Unary& expr) {
-    string rightStr = any_cast<string>(expr.right->accept(*this));
+Object AstPrinter::visitUnaryExpr(Unary& expr) {
+    string rightStr = get<string>(expr.right->accept(*this));
     return "("+expr.op.lexeme + " " + rightStr+ ")";
 }
 

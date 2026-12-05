@@ -29,6 +29,7 @@ void Lox::runFile(string path) {
     
     run(content);
     if (hadError) exit(65);
+    if (hadRuntimeError) exit(70);
     return;
 }
 
@@ -46,19 +47,25 @@ void Lox::runPrompt() {
 void Lox::run(string source) {
     // initialize scanner class obj and list of Token (another object)
     Scanner scanner(source);
-    AstPrinter printer;
+    // AstPrinter printer;
     vector<Token> tokens = scanner.scanTokens();
     Parser parser(tokens);
     Pointer expression = parser.parse();
+    if (hadError) return;
     
+    /*
     // for (Token token : tokens) {
     //         cout << token.toString() << endl;
     // } it was for debugging
+    */
 
-    if (hadError) return;
-
-    string output = printer.print(expression);
-    cout<< output<< endl;
+    /*
+    //for parsing test
+    // string output = printer.print(expression);
+    // cout<< output<< endl;
+    */
+    
+    interpreter.interpret(expression);
 }
 
 void Lox::error(int line, string message) {
@@ -77,6 +84,13 @@ void Lox::error(Token token, string message) {
         report(token.line, " at '" + token.lexeme + "'", message);
     }
 }
+
+void Lox::runtimeError(RuntimeError error) {
+    string msg = error.what();
+    cout<< msg + "\n[line " + to_string(error.token.line) + "]" << endl;
+    hadRuntimeError = true;
+}
+
         
     
 Lox lox;
