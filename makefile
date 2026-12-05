@@ -16,5 +16,11 @@ $(TARGET): $(OBJS)
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+ifeq ($(OS),Windows_NT)
+    CLEAN_CMD = del /Q /F *.o src\*.o $(TARGET) 2>nul
+else
+    CLEAN_CMD = rm -f $(OBJS) $(TARGET)
+endif
+
 clean:
-	rm -f $(OBJS) $(TARGET)
+	-$(CLEAN_CMD)
